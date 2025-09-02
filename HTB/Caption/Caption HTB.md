@@ -1,12 +1,12 @@
 Open ports: 22,80,8080
 
-![](assets/Pasted%20image%2020240917093808.png)
+![](images/Pasted%20image%2020240917093808.png)
 
 * Caption login portal at http://caption.htb
 * A GitBucket panel at http://10.10.11.33:8080 (I have to authenticate)
 * I did some basic enumeration with dirsearch but I got nothing interesting
 
-![](assets/Pasted%20image%2020240917102437.png)
+![](images/Pasted%20image%2020240917102437.png)
 
 
 # ***==EXPLOTATION==***
@@ -44,7 +44,7 @@ install -m =xs $(which bash) .
 
 and all I knew after that is that I was root already
 
-![](assets/Pasted%20image%2020240917123948.png)
+![](images/Pasted%20image%2020240917123948.png)
 
 ***==CONCLUSION:==***
 
