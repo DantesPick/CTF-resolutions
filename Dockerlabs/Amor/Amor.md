@@ -55,6 +55,7 @@ The first thing I tried was **sudo -l** and I noticed user oscar may run ruby as
 And that's how I pwned **Amor** GG
 
 <h1 style="background-color: green; text-align: center; color: white">TAGS</h1>
+
 - Sistema: Linux
 - Dificultad: Easy
 - Hydra
