@@ -1,40 +1,32 @@
 Open ports: 22, 80
 
-![[Pasted image 20241219195915.png]]
 ![](images/Pasted%20image%2020241219195915.png)
 
 + There's a wordpress web app running in port 80
 + It's necessary to do a vhost for the domain **asucar.dl**
 
-![[Pasted image 20241219200120.png]]
 ![](images/Pasted%20image%2020241219200120.png)
 
 The first thing I did was scanning the site with WPscan
 
-![[Pasted image 20241219200219.png]]
 ![](images/Pasted%20image%2020241219200219.png)
 
 And soon I identified an interesting plugin for site-edition named **site-editor** v1.1
 
-![[Pasted image 20241219200450.png]]
 ![](images/Pasted%20image%2020241219200450.png)
 
 I looked for this plugin in searchsploit and identified a possible file containing info about the usability of a PoC
 
-![[Pasted image 20241219200606.png]]
 ![](Pasted%20image%2020241219200606.png)
 I took a look at the details and there was a PoC that I decided to try out in order to Read files and it worked!
 
-![[Pasted image 20241219200713.png]]
 ![](images/Pasted%20image%2020241219200713.png)
 
 And indeed it worked and I identified the user root and **curiosito**
 
-![[Pasted image 20241219200917.png]]
 ![](images/Pasted%20image%2020241219200917.png)
 I also found an id_rsa for user **curiosito** but is protected with a passphrase so I couldn't connect with it, but I tried to brute force the password of user **curiosito** using hydra and it worked!
 
-![[Pasted image 20241219201131.png]]
 ![](images/Pasted%20image%2020241219201131.png)
 
 `curiosito : password1`
@@ -50,7 +42,6 @@ Basically it creates a private key for an ssh connection and after that, it crea
 
 After that I just made the connection through ssh as usual and that's all.
 
-![[Pasted image 20241219202819.png]]
 ![](images/Pasted%20image%2020241219202819.png)
 
 That's how I pwned **Asucar** GG
