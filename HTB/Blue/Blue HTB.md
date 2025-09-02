@@ -3,7 +3,7 @@ Open ports: 135,139,445,49152,49153,49154,49155,49156,49157
 
 ![](images/Pasted%20image%2020250119161905.png)
 
-* After the initial 2 scans the first thing I notices was that the OS was a Windows 7...
+* After the initial 2 scans the first thing I noticed was that the OS was a Windows 7...
 * I already know hat old Windows versions are vulnerable to eternalblue so I ran a scan using the "vuln" script just in order to confirm it was vulnerable
 * As seen below I could confirm that this machine was vulnerable to **ms17-010** aka **Eternalblue**
 
