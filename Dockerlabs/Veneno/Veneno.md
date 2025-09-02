@@ -1,6 +1,6 @@
 Open ports: 22,80
 
-![[Pasted image 20250115115455.png]]
+![](images/Pasted%20image%2020250115115455.png)
 
 * I found a directory /uploads which has no data inside
 * I found a resource /problems.php inside the root directory
@@ -11,7 +11,7 @@ Since it's a .php resource I'm gonna try PARAMETER FUZZING with ffuf
 * After some minutes of fuzzing I found that the parameter "backdoor" is valid for the resource /problems.php
 * And after more time of fuzzing and using the wordlist at "/usr/share/seclists/Fuzzing/LFI/LFI-gracefulsecurity-linux.txt" I found out that I can read files of the system using the parameter backdoor
 
-![[Pasted image 20250115223858.png]]
+![](images/Pasted%20image%2020250115223858.png)
 
 After discovering this LFI vulnerability I decided to try my first Log Poisoning technique, and I'm a little nervous. What I did was the next...
 
@@ -22,18 +22,18 @@ After discovering this LFI vulnerability I decided to try my first Log Poisoning
 5. I accessed the path /var/log/apache2/access.log to execute the payload and upload a malicious web-shell to the /uploads directory
 6. I visited the /uploads directory and clicked the malicious web-shell to send me a reverse-shell
 
-![[Pasted image 20250117214203.png]]
-![[Pasted image 20250117214310.png]]
-![[Pasted image 20250117214741.png]]
-![[Pasted image 20250117214934.png]]
-![[Pasted image 20250117215056.png]]
-![[Pasted image 20250117215140.png]]
+![](images/Pasted%20image%2020250117214203.png)
+![](images/Pasted%20image%2020250117214310.png)
+![](images/Pasted%20image%2020250117214741.png)
+![](images/Pasted%20image%2020250117214934.png)
+![](images/Pasted%20image%2020250117215056.png)
+![](images/Pasted%20image%2020250117215140.png)
 
-![[Pasted image 20250117215331.png]]
+![](images/Pasted%20image%2020250117215331.png)
 
 After researching a little bit inside the /var/www/html directory, I notices an unusual file named "antiguo_y_fuerte.txt" which had a message revealing info of a system password:
 
-![[Pasted image 20250117220329.png]]
+![](images/Pasted%20image%2020250117220329.png)
 
 The message says: "Es imposible que me acuerde de la pass es inhackeable pero se que la tenpo en el mismo fichero desde fa 24 anys. trobala buscala "
 
@@ -53,7 +53,7 @@ The directory was **carpeta55** and I managed to download the .jpg hidden file t
 
 After extracting metadata with **exiftool** I found out one of the features had an unusual value and I tried it as a password for user root, and lottery !
 
-![[Pasted image 20250117225000.png]]
+![](images/Pasted%20image%2020250117225000.png)
 
 `root : pingui1730`
 
