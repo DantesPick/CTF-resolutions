@@ -1,4 +1,4 @@
-![[Pasted image 20241205175422.png]]
+![](images/Pasted%20image%2020241205175422.png)
 
 Initial credentials: 
 
@@ -6,12 +6,12 @@ Initial credentials:
 
 Open ports: 21,53,88,135,139,389,445,464,593,636,3268,3269,5985,9389,47001,49664,49665,49666,49667,49670,55637,55642,55645,55665,55697,64433
 
-![[Pasted image 20241205180407.png]]
+![](images/Pasted%20image%2020241205180407.png)
 User enum in the system is posible thanks to SMB and the initial credentials:
 
-![[Pasted image 20241205180643.png]]
+![](images/Pasted%20image%2020241205180643.png)
 
-![[Pasted image 20241205180657.png]]
+![](images/Pasted%20image%2020241205180657.png)
 
 * The given credentials are valid for SMB connections
 * The given credentials are NOT valid for FTP connections
@@ -19,13 +19,13 @@ User enum in the system is posible thanks to SMB and the initial credentials:
 
 It's possible to connect via **evil-winrm**:
 
-![[Pasted image 20241205183018.png]]
+![](images/Pasted%20image%2020241205183018.png)
 
 But there's no flag anywhere so I guess I have to pivot to another user.
 
 I tried to read shares but there weren't any useful shares:
 
-![[Pasted image 20241216151852.png]]
+![](images/Pasted%20image%2020241216151852.png)
 
 <h1 style="background-color: blue; text-align: center; color: white">USING BLOODHOUND</h1>
 
@@ -33,45 +33,44 @@ Since there're a lot more of users and this is an Active Directory environment I
 
 First I used Bloodhound to extract information from the domain in which I can use bloodhound to view:
 
-![[Pasted image 20241216152817.png]]
+![](images/Pasted%20image%2020241216152817.png)
 
 Then I moved the results in the .zip file to the /content directory of Administrator. From there I just uploaded those results to Bloodhound and started analyzing the node that I have already pwned and I see Olivia has a "First Degree Object Control" (FDOC) to user Michael.
 
-![[Pasted image 20241216162515.png]]
+![](images/Pasted%20image%2020241216162515.png)
 
+![](images/Pasted%20image%2020241216161945.png)
 
-![[Pasted image 20241216161945.png]]
-
-![[Pasted image 20241216162004.png]]
+![](images/Pasted%20image%2020241216162004.png)
 
 GenericAll simply gives full access over a target user account. Easiest way is using net user to change the account password.
 
-![[Pasted image 20241216162713.png]]
+![](images/Pasted%20image%2020241216162713.png)
 
 Once that I have owned Michael, I'm gonna try to analyze the michael's node in Bloodhound. Michael also has a FDOC riight over Benjamin, which is **ForceChangePassword**
 
-![[Pasted image 20241216163255.png]]
+![](images/Pasted%20image%2020241216163255.png)
 
 Simplest way to abuse ForceChangePassword if you don’t have a shell is use rpcclient with setuserinfo2.
 
-![[Pasted image 20241216164428.png]]
+![](images/Pasted%20image%2020241216164428.png)
 Checking Bloodhound for benjamin doesn’t have any rights but he is a member of Share Moderators group. Let’s try the creds on ftp.
 
 There is a backup file which is password safe 3. Downloading the file to my machine.
 
-![[Pasted image 20241216165627.png]]
+![](images/Pasted%20image%2020241216165627.png)
 
 I can use pwsafe to open the file but it asks me for a password that I don have.
 
 After a research over hashcat I discovered that hashcat had a psafe3 option. Using the mode 5200 to crack, gives the password.
 
-![[Pasted image 20241216170036.png]]
+![](images/Pasted%20image%2020241216170036.png)
 
 Eurekaa ! I got the password
 
 `Backup.psafe3 : tekieromucho`
 
-![[Pasted image 20241216170356.png]]
+![](images/Pasted%20image%2020241216170356.png)
 
 Enumerating the 3 users on Bloodhound, only emily is useful. Emily has a FDOC which allows GenericWrite on ethan user.
 
@@ -79,15 +78,15 @@ Enumerating the 3 users on Bloodhound, only emily is useful. Emily has a FDOC wh
 
 I found the user flag in emily's Desktop !
 
-![[Pasted image 20241216173054.png]]
+![](images/Pasted%20image%2020241216173054.png)
 
 <h1 style="background-color: blue; text-align: center; color: white;">PRIVILEGE ESCALATION</h1>
 
 If you don’t know what kerberosting is, simply if a Domain Account has SPN registered, an attacker can request Service Ticket using Kerberos, extract the ticket (for example with PowerView or GetUserSPNs.py) and try to crack it offline. But in our case ethan user doesn’t have a SPN registered. So what we can do is, using our GenericWrite we can create a SPN for ethan user then request a ticket and try to crack it with the help of targetedKerberoast.py.
 
-![[Pasted image 20241216171452.png]]
+![](images/Pasted%20image%2020241216171452.png)
 
-![[Pasted image 20241216184540.png]]
+![](images/Pasted%20image%2020241216184540.png)
 
 Command:
 `python3 targetedKerberoast.py -d administrator.htb -u emily -p UXLCI5iETUsIBoFVTj8yQFKoHjXmb -v` 
@@ -99,25 +98,25 @@ Kerberos ticket for ethan
 
 Once I have the kerberos ticket, I just have to break it with hashcat
 
-![[Pasted image 20241216185039.png]]
+![](images/Pasted%20image%2020241216185039.png)
 
 `ethan : limpbizkit`
 
 Now that I have ethan password, check the rights on bloodhound. Ethan has FDOC which has DCSync on the Domain Controller.
 
-![[Pasted image 20241216185646.png]]
+![](images/Pasted%20image%2020241216185646.png)
 
-![[Pasted image 20241216190138.png]]
+![](images/Pasted%20image%2020241216190138.png)
 
 Now that I have the Administrator hash, I can login using evil-winrm.
 
 `Administrator : 3dc553ce4b9fd20bd016e098d2d2fd2e`
 
-![[Pasted image 20241216190358.png]]
+![](images/Pasted%20image%2020241216190358.png)
 
 Using psexec.py gives me a even higher privilege, nt authority\system.
 
-![[Pasted image 20241216190914.png]]
+![](images/Pasted%20image%2020241216190914.png)
 
 And that's how I pwned **Administrator**. GG
 
