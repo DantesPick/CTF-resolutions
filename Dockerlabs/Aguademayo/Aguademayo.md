@@ -7,31 +7,31 @@ Open ports: 22,80
 - The decoded message says "`bebeaguaqueessano`", it could be either a rabbit hole or a key
 - There's an images directory found with **dirsearch**
 
-![[Pasted image 20241221170917.png]]
+![](images/Pasted%20image%2020241221170917.png)
 
 I downloaded the **agua_ssh.jpg** file in order to see if there were secret data encoded but I found nothing. Then I tried connecting via ssh with user **agua** and password **bebeaguaqueessano** and it worked !
 
 `agua : bebeaguaqueessano`
 
-![[Pasted image 20241221172611.png]]
+![](images/Pasted%20image%2020241221172611.png)
 
 <h1 style="background-color: blue; text-align: center; color: white;">PRIVILEGE ESCALATION</h1>
 
 I tried **sudo -l** and I see that I can run **bettercap** as root user with no password
 
-![[Pasted image 20241221172725.png]]
+![](images/Pasted%20image%2020241221172725.png)
 
 When I run bettercap with sudo and I write the comand **?** I can see a help panel:
 
-![[Pasted image 20241221172916.png]]
+![](images/Pasted%20image%2020241221172916.png)
 
 The interesting part here is that I'm capable of running a command inside bettercap, and if I ran it with **sudo**, then I'll be executing commands in root context as shown:
 
-![[Pasted image 20241221173123.png]]
+![](images/Pasted%20image%2020241221173123.png)
 
 I just have to send a reverse shell to my attacker end from bettercap and the machine is pwned ! gg
 
-![[Pasted image 20241221174145.png]]
+![](images/Pasted%20image%2020241221174145.png)
 
 <h1 style="background-color: green; text-align: center; color: white">TAGS</h1>
 
