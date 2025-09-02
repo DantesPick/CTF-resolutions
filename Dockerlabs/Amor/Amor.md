@@ -4,7 +4,7 @@ Open ports: 22,80
 
 - The running app in port 80 seems to be  a monitoring application named **secureSEC**
 
-![](Pasted%20image%2020241221182408.png)
+![](images/Pasted%20image%2020241221182408.png)
 
 - Neither dirsearch or wfuzz found anything useful
 - The source code of the page doesn't have redirections or hidden data
