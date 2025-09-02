@@ -1,12 +1,12 @@
 Open ports: 22,80,8080
 
-![Pasted image 20240917093808](assets/Pasted%20image%2020240917093808.png)
+![](assets/Pasted%20image%2020240917093808.png)
 
 * Caption login portal at http://caption.htb
 * A GitBucket panel at http://10.10.11.33:8080 (I have to authenticate)
 * I did some basic enumeration with dirsearch but I got nothing interesting
 
-![Pasted image 20240917102437](assets/Pasted%20image%2020240917102437.png)
+![](assets/Pasted%20image%2020240917102437.png)
 
 
 # ***==EXPLOTATION==***
@@ -39,14 +39,12 @@ Since it's not usual to see the bash bin as SUID I decided to check it out with 
 
 I just used the payload:
 
-´´´
 install -m =xs $(which bash) .
 ./bash -p
-´´´
 
 and all I knew after that is that I was root already
 
-![Pasted image 20240917123948](assets/Pasted%20image%2020240917123948.png)
+![](assets/Pasted%20image%2020240917123948.png)
 
 ***==CONCLUSION:==***
 
