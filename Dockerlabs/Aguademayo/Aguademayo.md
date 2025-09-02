@@ -1,7 +1,6 @@
 Open ports: 22,80
 
-![[Pasted image 20241221165037.png]]
-![](images/Pasted image 20241221165037.png)
+![](images/"Pasted image 20241221165037.png")
 
 - Apache's default page is running as index in port 80
 - There's a brainfuck encoded message at the bottom of the source code of the index
