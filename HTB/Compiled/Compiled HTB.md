@@ -79,7 +79,7 @@ C:\\users\\emily\\Documents\\
 
 And I used RunasCs to trigger the exploit (of course I prepared a nc listener in port 4444 before that)
 
-![](images/Pasted%20image%2020240917035217.png) 
+![](images/Pasted%20image%2020240917035217.png)  
 
 *Explotation process*
 
