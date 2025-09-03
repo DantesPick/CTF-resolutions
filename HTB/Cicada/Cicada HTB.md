@@ -1,19 +1,19 @@
 Windows
 open ports: 53,88,135,139,389,445,464,593,636,3268,3269,5985,61550
 
-![[Pasted image 20240929204920.png]]
+![](images/Pasted%20image%2020240929204920.png)
 
-![[Pasted image 20240929205010.png]]
-![[Pasted image 20240929205033.png]]
+![](images/Pasted%20image%2020240929205010.png)
+![](images/Pasted%20image%2020240929205033.png)
 
 * It doesn't seem to be any web page anywhere...
-  ![[Pasted image 20240929211633.png]]
+  ![](images/Pasted%20image%2020240929211633.png)
 * The only http response comes from the port 5985 (winrm)
 * The SMB port is open
 * I can access to the SMB service as anonymous and there are some shared resources
 * I found a shared path via **smbclient** named HR
 * I had reading permissions on this path so I found a file "Notice from HR.txt" which I downloaded
-![[Pasted image 20240929214622.png]]
+![](images/Pasted%20image%2020240929214622.png)
 And I got a password!
 
 ?:Cicada$M6Corpb*@Lp#nZp!8
@@ -113,7 +113,7 @@ And these ones are valid for a connection via WinRM. so I connected using **evil
 ==**PRIVILEGE ESCALATION**==
 
 the user **emily.oscars** has a dangerous privilege to backup any file in the system either if it has admin privileges or not:
-![[Pasted image 20240930233357.png]]
+![](images/Pasted%20image%2020240930233357.png)
 So I can use that to make a copy of the necessary files to build the Administrator hash up after the backup. And I did so with:
 `cd /`
 `mkdir Temp`
@@ -126,10 +126,10 @@ So I can use that to make a copy of the necessary files to build the Administrat
 
 `pypykatz registry --sam sam system`   # I used pypykatz locally to get the admin hash from the sam and system files from the previous backup.
 
-![[Pasted image 20240930234151.png]]
+![](images/Pasted%20image%2020240930234151.png)
 The selected part corresponds to the hash format that is valid for an **evil-winrm** connection:
 
-![[Pasted image 20240930235001.png]]
+![](images/Pasted%20image%2020240930235001.png)
 GG !
 
 <h1 style="background-color: green; text-align: center; color: white">TAGS</h1>
