@@ -127,6 +127,7 @@ So I can use that to make a copy of the necessary files to build the Administrat
 `pypykatz registry --sam sam system`   # I used pypykatz locally to get the admin hash from the sam and system files from the previous backup.
 
 ![](images/Pasted%20image%2020240930234151.png)
+
 The selected part corresponds to the hash format that is valid for an **evil-winrm** connection:
 
 ![](images/Pasted%20image%2020240930235001.png)
