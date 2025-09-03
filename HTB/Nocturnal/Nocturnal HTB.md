@@ -1,41 +1,41 @@
-![[Pasted image 20250412163730.png]]
+![](images/Pasted%20image%2020250412163730.png)
 
 Open ports: 22,80
 
-![[Pasted image 20250412163817.png]]
+![](images/Pasted%20image%2020250412163817.png)
 
 - The backend language is php
 - It uses a Nginx web server
 - There's a login and register page
 - It seems to work as a personal cloud to upload files (word, exel and pdf's)
 
-![[Pasted image 20250412164043.png]]
+![](images/Pasted%20image%2020250412164043.png)
 
 - I have the capability to upload my personal files inside my account
 
-![[Pasted image 20250412165056.png]]
+![](images/Pasted%20image%2020250412165056.png)
 
 I tried too many hours to bypass filters in order to upload a web shell but despite my efforts it didn't work...
 
 I tried to find a different approach and I noticed the GET parameters of the "view.php" resource:
 
-![[Pasted image 20250412204140.png]]
+![](images/Pasted%20image%2020250412204140.png)
 
 At first I tried to fuzz for and LFI and after that for a SQLi... non of them worked
 
 Then I realized that I could try to enumerate users in the web page using the parameter "username" with a wordlist, I tried to use the Burp-Intruder but it's too slow so I managed to do it with **ffuf** and based in the length of the responses I found 3 users in the website:
 
-![[Pasted image 20250412204642.png]]
+![](images/Pasted%20image%2020250412204642.png)
 
 At this point I already noticed that I can verify the existence of any user this way because the difference in the responses. When a user doesn't exist, the response at attempting to read a file is "User not found":
 
-![[Pasted image 20250412204929.png]]
-![[Pasted image 20250412205006.png]]
+![](images/Pasted%20image%2020250412204929.png)
+![](images/Pasted%20image%2020250412205006.png)
 
 But when a user exists, it just throws an error saying "File doesn't exist" and it shows the available files in that user's account in the response (IDOR detected):
 
-![[Pasted image 20250412205257.png]]
-![[Pasted image 20250412205405.png]]
+![](images/Pasted%20image%2020250412205257.png)
+![](images/Pasted%20image%2020250412205405.png)
 
 And since amanda's account is the only one having a file in their account, I'm gonna download the "privacy.odt" file LOL.
 
@@ -49,7 +49,7 @@ I couldn't access via ssh to the machine with this creds, but I could log in wit
 
 Now that I have this .db file I can enumerate and I see a table "users" with 4 users and password hashes:
 
-![[Pasted image 20250412230238.png]]
+![](images/Pasted%20image%2020250412230238.png)
 
 Now I proceed to crack the hashes with john the ripper and I found another set of credentials...
 
@@ -63,11 +63,11 @@ I tried to enumerate privileged actions with "sudo -l" but this user can't execu
 
 The third thing I tried was to enumerate local services and I saw some open ports that weren't available before, so I did a **curl** to all of them and the only one that responded with an http response was the port **8080** so I did a reverse port forwarding using ssh:
 
-![[Pasted image 20250412232551.png]]
+![](images/Pasted%20image%2020250412232551.png)
 
 And now I can see a login page in my local machine:
 
-![[Pasted image 20250412232620.png]]
+![](images/Pasted%20image%2020250412232620.png)
 
 Doing a little bit of research I discovered what **ISPconfig** was...
 
@@ -75,7 +75,7 @@ Doing a little bit of research I discovered what **ISPconfig** was...
 
 Now... I don't know what version is this but I found some vulnerable versions using searchsploit:
 
-![[Pasted image 20250412233001.png]]
+![](images/Pasted%20image%2020250412233001.png)
 
 I think I can use this to escalate and since I don't see the **8080** process when I do a "lsof -i:8080" on the system, I guess it's being run by **root**
 
@@ -95,7 +95,7 @@ I found the language editor but I don't know how to use it jsjsjsjs but I did a 
 
 I downloaded the exploit from https://github.com/bipbopbup/CVE-2023-46818-python-exploit and it worked at the first try! Now I'm root:
 
-![[Pasted image 20250413001828.png]]
+![](images/Pasted%20image%2020250413001828.png)
 
 And that's how I pwned Nocturnal GG
 
