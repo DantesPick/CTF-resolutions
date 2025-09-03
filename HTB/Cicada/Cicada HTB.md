@@ -114,6 +114,7 @@ And these ones are valid for a connection via WinRM. so I connected using **evil
 
 the user **emily.oscars** has a dangerous privilege to backup any file in the system either if it has admin privileges or not:
 ![](images/Pasted%20image%2020240930233357.png)
+
 So I can use that to make a copy of the necessary files to build the Administrator hash up after the backup. And I did so with:
 `cd /`
 `mkdir Temp`
