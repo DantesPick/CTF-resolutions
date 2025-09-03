@@ -100,12 +100,12 @@ I downloaded the exploit from https://github.com/bipbopbup/CVE-2023-46818-python
 And that's how I pwned Nocturnal GG
 
 <h1 style="background-color: green; text-align: center; color: white">TAGS</h1>
-* Sistema: Linux
-* Dificultad: Easy
-* IDOR
-* Logic flaw
-* ODT file
-* sqlite3
-* SSH reverse port forwarding
-* ISPconfig
-* CVE-2023-46818
+- Sistema: Linux
+- Dificultad: Easy
+- IDOR
+- Logic flaw
+- ODT file
+- sqlite3
+- SSH reverse port forwarding
+- ISPconfig
+- CVE-2023-46818
