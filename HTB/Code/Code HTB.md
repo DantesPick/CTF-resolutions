@@ -1,7 +1,9 @@
 ![](images/Pasted%20image%2020250322142337.png)
+
 Open ports: 22,5000
 
 ![](images/Pasted%20image%2020250322142355.png)
+
 * Port 5000 is running an http service via Gunicorn 20.0.4 (Python code editor)
 * Port 22 is usual ssh (updated and not vulnerable)
 * Once I visited the site I noticed a python code editor and the first thing I wana try is injecting a python payload from "Revshells"
@@ -27,6 +29,7 @@ After hours trying to get a reverse shell I stopped trying because the filter is
 And just after I tried these I got the following output:
 
 ![](images/Pasted%20image%2020250405134615.png)
+
 I discovered I have access to the object **db** which is an instance of the module **SQLAlchemy** in Flask, It is also the object keeping the connection the the local database.
 
 On the other hand I have access to the model/class **User**.
@@ -73,6 +76,7 @@ Got it!
 And now we see that user **martin** has a valid connection for ssh:
 
 ![](images/Pasted%20image%2020250405144548.png)
+
 Once inside as user **martin** I don't see the user flag anywhere...
 I thought this was a docker container but the network interface doesn't correspond to it so my secondary guess is that the user flag is under the **app-production** user's directory... which is weird in my opinion...
 
@@ -113,6 +117,7 @@ Now it's time to test it, I'm going to run the script "backy.sh" as sudo using t
 Surprisingly there was no error, the filter didn't stop my traversal sequence and now I have the resulting backup in my CURRENT working directory. If everything went as planned, the entire /root directory should be stored inside that compressed file, I just downloaded it to my local machine to decompress it and see whats inside...
 
 ![](images/Pasted%20image%2020250406030528.png)
+
 The resulting decompression was another compressed file LOL
 I just decompress it again
 
@@ -127,6 +132,7 @@ There's also a hidden .ssh directory with an "id_rsa" file for a remote connecti
 Now I can also take the user.txt flag, since I was missing that LOL
 
 ![](images/Pasted%20image%2020250406031124.png)
+
 And that's how I fully pwned Code. GG
 
 <h1 style="background-color: green; text-align: center; color: white">TAGS</h1>
