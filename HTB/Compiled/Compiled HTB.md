@@ -1,11 +1,10 @@
-
 10.10.11.26 
 Open ports: 3000,5000,5985
 (winrm port open)
 
-![[Pasted image 20240913231633.png | 1000]]
+![](images/Pasted%20image%2020240913231633.png)
 
-![[Pasted image 20240913232228.png]]
+![](images/Pasted%20image%2020240913232228.png)
 
 * There are 2 websites running in port 3000 and 5000. They're a gitea repo and an online C++, C# and .net compiler (name of the machine.)
 
@@ -50,10 +49,12 @@ I didn't know how to use Visual Studio, so compiling the PoC was a challenge and
 
 * First, I had to modify the exploit a little bit 
 
-![[Pasted image 20240917033009.png]]
+![](images/Pasted%20image%2020240917033009.png)  
+
 *Modifying the "Program Files" path and changing the VS version to 2019 in the cmd variable*
 
-![[Pasted image 20240917033239.png]]
+![](images/Pasted%20image%2020240917033239.png)  
+
 Setting the path to the shell to copy (reverse_shell.exe), the shell.exe file can be built with msfvenom and the shell must be set into a directory in which the user "emily" has privileges (wrx).
 
 * Second, I had to configure the PoC as a project of VS rather than a Folder or a set of files... And this is because if it isn't a project it'd be impossible for me to switch between "debug" and "release" mode for compiling, which leads me to step three...
@@ -64,29 +65,31 @@ Setting the path to the shell to copy (reverse_shell.exe), the shell.exe file ca
 
 And now it's time to test the exploit....
 
-I needed 3 files in total:
-++ pwned.exe <--- the msfvenom payload
-++ Expl.exe <--- the Visual Studio compiled exploit
-++ RunasCs.exe <--- necessary to execute the "Expl.exe" without limitations of the shell
+I needed 3 files in total:  
+++ pwned.exe <--- the msfvenom payload  
+++ Expl.exe <--- the Visual Studio compiled exploit  
+++ RunasCs.exe <--- necessary to execute the "Expl.exe" without limitations of the shell  
 
-![[Pasted image 20240917034827.png]]
+![](images/Pasted%20image%2020240917034827.png)  
+
 *pwned.exe creation using msfvenom*
 
-Once I had the three of them I saved them into the next path of the target machine:
+Once I had the three of them I saved them into the next path of the target machine:  
 C:\\users\\emily\\Documents\\
 
 And I used RunasCs to trigger the exploit (of course I prepared a nc listener in port 4444 before that)
 
-![[Pasted image 20240917035217.png]]
+![](images/Pasted%20image%2020240917035217.png) 
+
 *Explotation process*
 
 And I got the admin shell on my listener:
 
-![[Pasted image 20240917035419.png]]
+![](images/Pasted%20image%2020240917035419.png)
 
-![[Pasted image 20240917035541.png]]
+![](images/Pasted%20image%2020240917035541.png)
 
-***==Conclusion:==***
+***==Conclusion:==***  
 I won't ever play this fucking machine again in my whole damned life
 
 <h1 style="background-color: green; text-align: center; color: white;">TAGS</h1>
