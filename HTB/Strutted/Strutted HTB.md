@@ -1,8 +1,8 @@
-![[Pasted image 20250501021222.png]]
+![](images/Pasted%20image%2020250501021222.png)
 
 Open ports: 22,80
 
-![[Pasted image 20250501021520.png]]
+![](images/Pasted%20image%2020250501021520.png)
 
 - There's an http service at port 80
 - The service is applying virtual hosting to strutted.htb
@@ -16,7 +16,7 @@ The decompressed info has some files, there's a "tomcat-user.xml" file which has
 
 Inside the web page there's a "download" functionality, I used it to download the **strutted** project and analyze a little closer what kind of technologies does it use. After a while enumerating the project I found out that it uses **struts2 6.3.0.1** which appears to have a vulnerability...
 
-![[Pasted image 20250608194718.png]]
+![](images/Pasted%20image%2020250608194718.png)
 
 ==Apache Struts 2 is an open-source web application framework for developing Java EE web applications. It uses and extends the Java Servlet API to encourage developers to adopt a model–view–controller architecture.==
 
@@ -30,7 +30,7 @@ Now I'll try to exploit this vulnerability manually using burp-suite, and after 
 
 After some time trying I found out how do I have to craft the requests to exploit this vulnerability:
 
-![[Pasted image 20250608205643.png]]
+![](images/Pasted%20image%2020250608205643.png)
 
 Let me explain...
 
@@ -38,36 +38,38 @@ This vulnerability consists in the capacity of accessing some properties of valu
 
 Once I exploited this vulnerability I was able to upload a jsp web shell and gain access with the **busybox** reverse-shell payload as shown:
 
-![[Pasted image 20250614132218.png]]
+![](images/Pasted%20image%2020250614132218.png)
 
 It's worth to mention that once I exploited the vulnerability manually I created an automated and custom exploit for it (the one shown in the image)
 
 A seen I got initial access as "tomcat" which is not a system user, it's the struts' user but I can enumerate a little bit to see how can I possibly escalate to user **james**
 
-![[Pasted image 20250614132518.png]]
+![](images/Pasted%20image%2020250614132518.png)
 
 After a while enumerating I found a password in the path "**/var/lib/tomcat9/conf/tomcat-users.xml**" 
 
-![[Pasted image 20250614143900.png]]
+![](images/Pasted%20image%2020250614143900.png)
 
 It doesn't come with a user and I couldn't switch to james user using **su** but I tried to login via ssh and it worked, now I'm user james and I got the user flag:
 
-![[Pasted image 20250614144712.png]]
+![](images/Pasted%20image%2020250614144712.png)
 
 <h1 style="background-color: red; text-align:center; color: white">PRIVILEGE ESCALATION</h1>
 
 This user is particularly important because I can execute **tcpdump** with sudo privileges and I can potentially use this to escalate to root...
 
-![[Pasted image 20250614144857.png]]
+![](images/Pasted%20image%2020250614144857.png)
 
 After a while researching I found that there's a potential way to escalate using tcpdump in the **GTFobins** website.
 
-![[Pasted image 20250614145104.png]]
+![](images/Pasted%20image%2020250614145104.png)
+
 Lets put it into practice!!!
 
 I tried to inject the SUID binary into the **bash** with this method and it worked! now I'm root
 
-![[Pasted image 20250614145916.png]]
+![](images/Pasted%20image%2020250614145916.png)
+
 And that's how I pwned Strutted gg
 
 <h1 style="background-color: green; text-align:center; color: white">TAGS</h1>
