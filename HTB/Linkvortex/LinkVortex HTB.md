@@ -1,14 +1,14 @@
 
-![[Pasted image 20241213214527.png]]
+![](images/Pasted%20image%2020241213214527.png)
 
 Open ports: 22,80
 
-![[Pasted image 20241213214750.png]]
+![](images/Pasted%20image%2020241213214750.png)
 
 * The running website on port 80 seems to be a blog of different computing-related topics
 * The technologies used include:
 
-![[Pasted image 20241213215933.png]]
+![](images/Pasted%20image%2020241213215933.png)
 
 * This version of Ghost is vulnerable to CVE-2023-40028 (File upload / File read)
 
@@ -16,7 +16,7 @@ In order to exploit the last CVE I have to be authenticated and capable of uploa
 
 After enumerating directories with **dirsearch** I found a robots.txt file which contempletes the directory ==/ghost/== in it, and after accessing I was redirected to a login portal:
 
-![[Pasted image 20241213222059.png]]
+![](images/Pasted%20image%2020241213222059.png)
 
 * After enumerating with **wfuzz** I found another subdomain named "dev.linkvortex.htb" which seems to be an unfinished site, I'll try enumerating directories there
 * I found an exposed .git directory, which I used to dump the entire repository locally but nothing interesting was found in the repository YET
@@ -31,7 +31,7 @@ What I did to find this password was:
 
 This way I could enumerate files with the word "authentication" and pipe them to read their contents, after that I piped them again to filter by the word "password" and I found the valid password for admin@linkvortex.htb among some others:
 
-![[Pasted image 20241214174552.png]]
+![](images/Pasted%20image%2020241214174552.png)
 
 Seems like this password was found in the file:
 
@@ -41,20 +41,20 @@ Seems like this password was found in the file:
 
 Once I got the valid credentials it's time to exploit CVE-2023-40028
 
-![[Pasted image 20241214180423.png]]
+![](images/Pasted%20image%2020241214180423.png)
 
 Now I noticed an interesting file back in the .git repo named "Dockerfile.ghost" and its contents reveal the complete path to the production-config file:
 
-![[Pasted image 20241214180718.png]]
+![](images/Pasted%20image%2020241214180718.png)
 
 And lottery !
 I think I got a user and a password for an ssh connection:
 
-![[Pasted image 20241214180852.png]]
+![](images/Pasted%20image%2020241214180852.png)
 
 `bob : fibber-talented-worth`
 
-![[Pasted image 20241214181105.png]]
+![](images/Pasted%20image%2020241214181105.png)
 
 ==PRIVILEGE ESCALATTION==
 
@@ -64,9 +64,9 @@ Thing here is that this can be vulnerable to read files as **sudo** if the secur
 
 Here I created a bash exploit locally to escalate my privileges using this logic:
 
-![[Pasted image 20241214194235.png]]
+![](images/Pasted%20image%2020241214194235.png)
 
-![[Pasted image 20241214194322.png]]
+![](images/Pasted%20image%2020241214194322.png)
 
 And that's how I pwned LinkVortex. GG!
 
